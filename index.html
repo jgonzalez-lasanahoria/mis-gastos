@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mis gastos</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#121314">
+<meta name="theme-color" content="#fffbf1">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icono-192.png"><link rel="apple-touch-icon" href="icono-192.png">
 <script src="local.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
@@ -153,6 +153,8 @@ body:not(.panel) .hero .in{padding-block:6px}body:not(.panel) #hb p{display:none
 @media(max-width:620px) and (max-height:770px){#tec button{min-height:49px}#cb .ic{width:32px;height:32px}#cb button{min-height:52px!important}
 body:not(.panel) .hero .in>div:has(>#lab){display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}body:not(.panel) .hero .in>div:has(>#bp:not([hidden])){flex-wrap:wrap}body:not(.panel) #lab{font-size:16px;margin:0}body:not(.panel) #num{margin:0;width:auto}#fa .mt input{height:38px}#cb{gap:2px 4px!important;margin-top:4px!important}body:not(.panel) #hb{display:none}.hc{justify-content:center;padding-block:4px}.hc span:first-child{font-size:13px}.hc b{line-height:1.05}
 .glo:has(button){padding:5px 10px}}
+:root[data-tono=crema]{color-scheme:light;--bg:#fffbf1;--ink:#1d2414;--soft:#5c5f4c;--plane:#ece4cf;--track:#ddd4bb;--line:#ddd4bb;--card:#f6efdd}
+[data-tono=crema] .sb i.mx{background:#5f8a00}
 </style></head><body>
 <header><div class="in"><h1 class="pn" id="tit">Mis gastos</h1><div class="modo an" role="group" aria-label="Qué vas a anotar"><button type="button" data-m="gasto">Gasto</button><button type="button" data-m="ingreso">Ingreso</button></div>
 </div></header>
@@ -214,8 +216,8 @@ const icono=(id,n)=>'<span class="ic">'+(Object.hasOwn(IC,id)?'<svg viewBox="0 0
 const COL={comida:'#f47230',super:'#00a383',casa:'#257de0',transporte:'#d99400',salud:'#ec4647',ocio:'#6a4ce2',compras:'#e0609a',otros:'#878787'},EXT=['#008a17','#9a6236','#2f98b3'];
 const colr=id=>COL[id]||(id==='?'?'#878787':EXT[Math.max(0,(cfg.cats||[]).filter(c=>!COL[c.id]).findIndex(c=>c.id===id))%3]);
 const chip=(id,n,c)=>icono(id,n).replace('class="ic"','class="ic" style="background:color-mix(in srgb,'+c+' 20%,var(--bg));color:color-mix(in srgb,'+c+' 72%,var(--ink))"');
-const TEMAS=[['Noche neón','#c6f432','#111'],['Amarillo','#ffe600','#111'],['Morado','#5b4bd6','#fff'],['Verde','#0b5a48','#fff'],['Azul','#1557c0','#fff'],['Coral','#ff8a6b','#2b0f07']];
-function tema(i){const t=TEMAS[i]||TEMAS[0],e=document.documentElement,s=e.style,m=document.querySelector('meta[name=theme-color]');e.dataset.tono=t===TEMAS[0]?'neon':'';if(m)m.content=t===TEMAS[0]?'#121314':t[1];s.setProperty('--y',t[1]);s.setProperty('--yi',t[2])}
+const TEMAS=[['Lima y crema','#c6f432','#1d2414'],['Amarillo','#ffe600','#111'],['Morado','#5b4bd6','#fff'],['Verde','#0b5a48','#fff'],['Azul','#1557c0','#fff'],['Coral','#ff8a6b','#2b0f07'],['Noche neón','#c6f432','#111']];
+function tema(i){const t=TEMAS[i]||TEMAS[0],e=document.documentElement,s=e.style,m=document.querySelector('meta[name=theme-color]');e.dataset.tono=t[0]==='Lima y crema'?'crema':t[0]==='Noche neón'?'neon':'';if(m)m.content={crema:'#fffbf1',neon:'#121314'}[e.dataset.tono]||t[1];s.setProperty('--y',t[1]);s.setProperty('--yi',t[2])}
 try{tema(+localStorage.getItem('tono')||0)}catch{}
 let vista='ano',est={},rachaN=0,feliz=0;
 const INGS=['Sueldo','Propinas','Ventas','Otros'];
@@ -338,7 +340,7 @@ function soli(){if(mes!==hoy().slice(0,7)||estado!=='listo')return;
   else{t='Soy Moka. ¿Qué gastaste hoy?';if(new Date().getHours()>=18)B=[['Hoy no gasté','no-'+h]]}
   const H=dibujo(m)+'<div class="glo">'+t+(B.length?'<div>'+B.map(([a,b])=>`<button type="button" data-so="${b}">${a}</button>`).join('')+'</div>':'')+'</div>',e=$('soli');if(e._h!==H)e.innerHTML=e._h=H;e.classList.toggle('salta',Date.now()<feliz)}
 $('soli').onclick=e=>{const a=e.target.dataset.so;if(!a)return;if(a==='sem'){sem=-1;semana();location.hash='panel';scrollTo(0,0)}else if(a==='ayer'){fTocada=true;$('a-fecha').value=ayer();resumen();$('a-monto').focus()}else if(cfgOk)escribir('cfg','',{...cfg,nada:[...(cfg.nada||[]),a.slice(3)].slice(-40)})};
-function temas(){const i=cfg.tono||0;if(cfgOk){tema(i);try{localStorage.setItem('tono',i)}catch{}}$('tem').innerHTML=TEMAS.map((t,k)=>`<button data-t="${k}" style="background:${t[1]}" aria-label="${t[0]}" aria-pressed="${k===i}"></button>`).join('')}
+function temas(){const i=cfg.tono||0;if(cfgOk){tema(i);try{localStorage.setItem('tono',i)}catch{}}$('tem').innerHTML=TEMAS.map((t,k)=>`<button data-t="${k}" style="background:${t[0]==='Noche neón'?'linear-gradient(90deg,#121314 50%,#c6f432 50%)':t[1]}" aria-label="${t[0]}" aria-pressed="${k===i}"></button>`).join('')}
 $('tem').onclick=e=>{const k=e.target.dataset.t;if(k&&cfgOk)escribir('cfg','',{...cfg,tono:+k})};
 const filaI=(x,nv)=>`<button class="it fi${nv?' nuevo':''}" data-i="${esc(x.id)}">${chip(x.tipo,x.tipo,"#0aac23")}<div><p><b>${esc(x.t||x.tipo)}</b></p><p class="s">Ingreso, ${esc(x.tipo)}, ${+x.f.slice(8)} de ${nmes(x.f)}</p></div><span class="m mas-v">+${S(x.c,1)}</span></button>`;
 const fila=(g,nv)=>`<button class="it${nv?' nuevo':''}" data-g="${esc(g.id)}">${chip(g.cat,nc(g.cat),colr(g.cat))}<div><p><b>${esc(g.t||nc(g.cat))}</b></p><p class="s">${esc(nc(g.cat))}, ${esc(g.md)}</p></div><span class="m">${S(g.c,1)}</span></button>`;
