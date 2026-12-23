@@ -9,9 +9,18 @@ const doc=p=>({set:async v=>guarda({...D,[p]:v}),delete:async()=>{const n={...D}
 const op={'>=':(a,b)=>a>=b,'<':(a,b)=>a<b};
 const col=(p,fs=[],o)=>{const lee=()=>{let x=Object.keys(D).filter(k=>k.startsWith(p+'/')&&!k.slice(p.length+1).includes('/')).map(k=>snap(k.slice(p.length+1),D[k])).filter(s=>fs.every(([c,q,v])=>op[q](s.data()[c],v)));if(o)x.sort((a,b)=>a.data()[o]<b.data()[o]?-1:1);return{docs:x,size:x.length,metadata:meta}};
   return{where:(c,q,v)=>col(p,[...fs,[c,q,v]],o),orderBy:c=>col(p,fs,c),get:async()=>lee(),onSnapshot(f){const g=()=>f(lee());oyen.add(g);queueMicrotask(g);return()=>oyen.delete(g)}}};
-const bajar=async({filename,data})=>{const f=new File([data],filename,{type:filename.endsWith('json')?'application/json':'text/csv'});
-  if(/iPhone|iPad|Android/.test(navigator.userAgent)&&navigator.canShare?.({files:[f]}))return navigator.share({files:[f]}).catch(e=>{if(e.name!=='AbortError')throw e});
-  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)};
+// En el celular abre "compartir"; si no se puede, lo descarga. Devuelve false si lo cancelas
+const bajar=async({filename,data})=>{const ext=filename.split('.').pop(),f=new File([data],filename,{type:{json:'application/json',png:'image/png',txt:'text/plain'}[ext]||'text/csv'}),ios=/iPhone|iPad/.test(navigator.userAgent);
+  if((ios||/Android/.test(navigator.userAgent)&&ext!=='png')&&navigator.canShare?.({files:[f]}))try{await navigator.share({files:[f]});return true}catch(e){if(e.name==='AbortError')return false}
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000);return true};
+// Copia de seguridad: recuerda cuándo fue la última y si algo cambió desde entonces
+const huella=()=>{const s=JSON.stringify(D);let h=5381;for(let i=0;i<s.length;i++)h=h*33^s.charCodeAt(i);return s.length+'.'+(h>>>0)},ngas=()=>Object.keys(D).filter(k=>k.includes('/gastos/')).length;
+const ultima=()=>{try{return JSON.parse(localStorage.getItem('copia'))||null}catch{return null}},diasDe=t=>{const a=new Date(t),b=new Date();a.setHours(0,0,0,0);b.setHours(0,0,0,0);return Math.round((b-a)/864e5)};
+let pinta=()=>{};
+window.copia={falta(){const u=ultima(),n=ngas();if(!u)return n>=5?'Tienes '+n+' gastos solo en este celular. ¿Hacemos una copia?':'';const d=diasDe(u.t);return d>=7&&u.h!==huella()?'Tu última copia fue hace '+d+' días. ¿Hacemos otra?':''},
+  async hacer(){const h=huella(),n=new Date(),f=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');let ok=false,m='';
+    try{ok=await bajar({filename:'mis-gastos-copia-'+f+'.txt',data:JSON.stringify({app:LL,datos:D})})}catch{m='No se pudo hacer la copia.'}
+    if(ok)localStorage.setItem('copia',JSON.stringify({t:Date.now(),h}));pinta(m);return ok}};
 const cosas={db:{doc,collection:p=>col(p)},user:{id:async()=>'yo'},downloads:{save:bajar}};
 window.claude={use:async n=>cosas[n]||null};
 addEventListener('storage',e=>{if(e.key===LL){try{D=JSON.parse(e.newValue)||{}}catch{D={}}avisa()}});
@@ -21,7 +30,8 @@ if('serviceWorker'in navigator){const S=navigator.serviceWorker,habia=S.controll
   S.addEventListener('controllerchange',()=>{if(habia&&!document.getElementById('a-monto')?.value&&!document.querySelector('dialog[open]'))location.reload()})}
 addEventListener('DOMContentLoaded',()=>{
   const $=i=>document.getElementById(i),di=t=>$('cres').textContent=t;let listo=null;
-  $('cg').onclick=()=>bajar({filename:'mis-gastos-copia.json',data:JSON.stringify({app:LL,datos:D})}).catch(()=>di('No se pudo guardar la copia.'));
+  pinta=(m='')=>{const u=ultima(),d=u&&diasDe(u.t);$('cul').textContent=!u?'Todavía ninguna':d===0?'Hoy':d===1?'Ayer':'Hace '+d+' días';$('cng').textContent=ngas();if(m)di(m)};pinta();oyen.add(()=>pinta());
+  $('cg').onclick=async()=>{if(await window.copia.hacer())di('Copia hecha. Guárdala fuera de este celular: en Drive, en tu correo o en tu chat de WhatsApp.')};
   $('cr').onclick=()=>$('cf').click();
   $('cf').onchange=async()=>{const f=$('cf').files[0];$('cf').value='';if(!f)return;try{const j=JSON.parse(await f.text());if(j.app!==LL||!j.datos||typeof j.datos!=='object')throw 0;listo=j.datos;di('La copia tiene '+Object.keys(listo).filter(k=>k.includes('/gastos/')).length+' gastos. Reemplazará lo que hay en este celular.');$('cs').hidden=false}catch{listo=null;$('cs').hidden=true;di('Ese archivo no es una copia de Mis gastos.')}};
   $('cs').onclick=()=>{try{guarda(listo);di('Copia restaurada.')}catch{di('No se pudo restaurar.')}$('cs').hidden=true}});
