@@ -286,7 +286,7 @@ function dona(C,tot){const X=C.filter(c=>c.c);if(!X.length)return'';const L=2*Ma
 function racha(h,act){rachaN=0;const pres=cfg.pres||0,G=D.gastos.filter(g=>!g.fijo),ini=G.map(g=>g.f).sort()[0],fijo=suma(D.pagos);
   if(pres&&ini){const pd={};G.forEach(g=>pd[g.f]=(pd[g.f]||0)+g.c);const d=fecha(h);for(let i=0;i<190;i++){const f=iso(d);if(f<ini)break;const ok=(pd[f]||0)<=Math.max(0,pres-fijo)/dias(f.slice(0,7));if(ok)rachaN++;else break;d.setDate(d.getDate()-1)}}
   $('rach').innerHTML=dibujo(rachaN>1?'feliz':'normal')+(pres?`<div><b>${rachaN===1?'1 día seguido':rachaN+' días seguidos'}</b><p class="s">sin pasarte de tu gasto por día</p></div>`:'<div><b>Tu racha</b><p class="s">Pon tu presupuesto y cuento tus días seguidos sin pasarte.</p></div>')}
-// Canela, la mascota: coneja mini lop
+// Moka, la mascota: conejo mini lop
 function dibujo(m){const L='#c08a58',M='#a8703f',O='#7d4f2b',C='#f7e8d3',R='#eba9a0',N='#2a1a10';
   const oreja='<path d="M51 21C38 9 20 17 14 40C9 59 9 80 17 89C25 96 34 86 35 70C36 52 40 38 53 31Z" fill="'+M+'" stroke="'+O+'" stroke-width="1.500"/><path d="M42 23C30 21 22 34 19 50C16 66 17 79 21 82C26 84 29 74 29.500 64C30 48 34 34 42 23Z" fill="'+R+'"/>';
   const ojo=m==='feliz'?'<path d="M37 52q6.500 -9 13 0" fill="none" stroke="'+N+'" stroke-width="3.200" stroke-linecap="round"/>':'<ellipse cx="44" cy="50" rx="6" ry="7.200" fill="'+N+'"/><circle cx="46.200" cy="47" r="2.300" fill="#fff"/><circle cx="42" cy="53" r="1.100" fill="#fff"/>';
@@ -308,8 +308,8 @@ function soli(){if(mes!==hoy().slice(0,7)||estado!=='listo')return;
   else if(est.r<0){m='preocupado';t='Hoy gastamos de más. Mañana lo compensamos.'}
   else if(de(h)){m='feliz';t='Hoy llevas '+de(h)+(de(h)===1?' gasto anotado.':' gastos anotados.')+(rachaN>2?' Y '+rachaN+' días sin pasarte.':'')}
   else if(nada(h)){m='feliz';t='¡Un día sin gastar! Muy bien.'}
-  else if(!D.gastos.length)t='Hola, soy Canela. Pon el monto, toca en qué fue y listo.';
-  else{t='¿Qué gastaste hoy? Pon el monto y toca en qué fue.';if(new Date().getHours()>=18)B=[['Hoy no gasté','no-'+h]]}
+  else if(!D.gastos.length)t='Hola, soy Moka. Pon el monto, toca en qué fue y listo.';
+  else{t='Soy Moka. ¿Qué gastaste hoy?';if(new Date().getHours()>=18)B=[['Hoy no gasté','no-'+h]]}
   const H=dibujo(m)+'<div class="glo">'+t+(B.length?'<div>'+B.map(([a,b])=>`<button type="button" data-so="${b}">${a}</button>`).join('')+'</div>':'')+'</div>',e=$('soli');if(e._h!==H)e.innerHTML=e._h=H;e.classList.toggle('salta',Date.now()<feliz)}
 $('soli').onclick=e=>{const a=e.target.dataset.so;if(!a)return;if(a==='ayer'){fTocada=true;$('a-fecha').value=ayer();resumen();$('a-monto').focus()}else if(cfgOk)escribir('cfg','',{...cfg,nada:[...(cfg.nada||[]),a.slice(3)].slice(-40)})};
 function temas(){const i=cfg.color||0;if(cfgOk){tema(i);try{localStorage.setItem('tema',i)}catch{}}$('tem').innerHTML=TEMAS.map((t,k)=>`<button data-t="${k}" style="background:${t[1]}" aria-label="${t[0]}" aria-pressed="${k===i}"></button>`).join('')}
