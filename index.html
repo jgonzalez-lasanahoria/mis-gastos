@@ -6,12 +6,12 @@
 <meta name="theme-color" content="#ffe600">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icono-192.png"><link rel="apple-touch-icon" href="icono-192.png">
 <script src="local.js"></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#f3f3ef);--soft:light-dark(#5c5c57,#adada6);--plane:light-dark(#ecece8,#282826);--track:light-dark(#d8d8d4,#40403d);--line:light-dark(#d8d8d4,#40403d);--red:light-dark(#b3261e,#ff8a7d);--y:#ffe600}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
 .in{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
 h1,h2,p,ul{margin:0;padding:0}h1{font-size:20px;font-weight:600}h2{font-size:21px;font-weight:600;line-height:1.2}
 ul{list-style:none}small,.s{font-size:14px;color:var(--soft)}
@@ -89,6 +89,27 @@ dialog::backdrop{background:#000a}dialog h2{margin-bottom:16px}dialog .g{display
 @media(max-width:820px){.hero .in{grid-template-columns:minmax(0,1fr)}.w section{grid-column:1/-1}#ind{grid-template-columns:1fr 1fr}#chart svg{height:220px}}
 @media(max-width:620px){#fa{grid-template-columns:minmax(0,1fr);padding-top:8px}.mt input{height:58px;font-size:44px}#tec{margin-top:8px}#tec button{min-height:50px}#cb button{min-height:52px}body:not(.panel) .hero .in{padding-block:12px 14px}body:not(.panel) #num{font-size:52px}body:not(.panel) #sub{display:none}}
 @media(max-width:480px){#ind .v{font-size:25px}.facts{gap:4px 18px}.facts dd{font-size:17px}.fil{grid-template-columns:1fr 1fr}.fil label:first-child{grid-column:1/-1}#cols{gap:2px}#cols button{font-size:13px}header h1{font-size:18px}nav a{padding:0 11px;font-size:15px}}
+/* Formas redondeadas */
+:root{--card:light-dark(#f5f5f1,#242422)}
+button,nav,nav a,.modo,.modo button{border-radius:999px}
+b,button,h1,h2,label,dt,.paso,#lab,nav a,summary u{font-weight:700}#num,.mt,.mt input,#ind .v,.facts dd{font-weight:800}
+input,select{border-radius:16px;border-color:var(--track);padding-inline:16px}
+.hero{border-radius:32px;margin-inline:max(10px,calc((100vw - 1240px)/2))}.hero .in{padding-inline:clamp(20px,3vw,40px)}
+.hoyb,.hoyb i{border-radius:99px}.hoyb{height:14px;overflow:hidden}
+.mt{background:var(--card);border:2px solid transparent;border-radius:28px;padding:4px 22px}.mt:focus-within{border-color:var(--ink)}.mt input:focus-visible{outline:0}
+.modo{margin-bottom:10px}#tec{gap:8px}
+#cb{gap:8px}#cb button{border-radius:22px;display:flex;align-items:center;gap:10px;padding:8px 12px}
+.ic{flex:none;width:38px;height:38px;border-radius:50%;background:var(--bg);color:var(--ink);display:grid;place-items:center;font-weight:800;pointer-events:none}.ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.w{gap:16px;padding-block:20px 44px}.w section,#hoyl:not(:empty){background:var(--card);border-radius:28px;padding:18px 22px}#hoyl:not(:empty){margin-block:24px 48px}
+.h{border:0;margin-bottom:4px}.h .t{background:var(--plane);padding-inline:16px}
+.bar{background:var(--track);border-radius:99px}.bar i,.bar i:last-of-type{border-radius:99px}.bar u{border-radius:2px}
+.cat,#movs .it,#hoyl .it,.fi{border-radius:18px;padding-inline:10px;margin-inline:-10px;width:calc(100% + 20px)}
+.it,.meta{border-color:var(--plane)}.it:last-child,.meta:last-child{border-bottom:0}
+#cal{gap:5px}#cal button{border-radius:16px}#cal button.hoy{box-shadow:inset 0 0 0 3px var(--y),inset 0 0 0 4px #111}
+#cols button{border-radius:18px}#cols i{width:28px;border-radius:10px 10px 0 0}
+dialog{border-radius:30px}.tip{border-radius:12px}#toast{border-radius:26px;padding-left:20px}
+.note{border-radius:24px;margin:0 10px 10px}
+@media(max-width:480px){.w section,#hoyl:not(:empty){padding:14px 16px}#cb button{font-size:15px;padding:7px 9px;gap:8px}.ic{width:34px;height:34px}#cal{gap:3px}#cal button{border-radius:13px}nav a{padding:0 13px}}
 </style></head><body>
 <header><div class="in"><h1>Mis gastos</h1>
 <nav><a href="#anotar" id="ta">Anotar</a><a href="#panel" id="tp">Panel de control</a></nav></div></header>
@@ -112,7 +133,7 @@ dialog::backdrop{background:#000a}dialog h2{margin-bottom:16px}dialog .g{display
 <section><div class="h"><h2>Gastos más grandes</h2><small>Sin pagos fijos</small></div><div id="top"></div></section>
 <section><div class="h"><h2>Pagos fijos</h2><button class="t" id="np">Agregar</button></div><div id="pagos"></div></section>
 <section><div class="h"><h2>Ingresos</h2><button class="t" id="ni">Agregar</button></div><div id="ings"></div></section>
-<section><div class="h"><h2>Metas de ahorro</h2><button class="t" id="nm">Agregar</button></div><div id="metas"></div></section>
+<section class="full"><div class="h"><h2>Metas de ahorro</h2><button class="t" id="nm">Agregar</button></div><div id="metas"></div></section>
 <section class="full"><div class="h"><h2>Últimos seis meses</h2><small id="prom"></small></div><div id="cols"></div></section>
 <section class="full"><div class="h"><h2>Movimientos</h2><button class="t" id="csv" hidden>Descargar CSV</button></div>
 <div class="fil"><label>Buscar<input id="q" type="search"></label><label>Categoría<select id="fc"></select></label><label>Medio<select id="fm"></select></label></div>
@@ -139,6 +160,8 @@ const soles=c=>c?(c/100).toFixed(2).replace(/\.00$/,''):'';
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 
 let mes=hoy().slice(0,7),D={gastos:[],pagos:[],metas:[],ingresos:[]},cfg={},cfgOk=false,demo=false,base=null,db=null,estado='cargando',dia='',tope=60,fTocada=false,dlg=null,off=null,subN=0,nuevo='',visto=null,panel=false,modo='gasto';
+const IC={comida:'M7 3v6a2.5 2.5 0 0 0 5 0V3M9.500 11.500V21M17 21V3c-2 1.500-3 5-3 9h3',super:'M3 4h2l2.500 11h10L20 7H6M9 20h.01M17 20h.01',casa:'M4 11l8-7 8 7v9h-5v-6H9v6H4z',transporte:'M4 16v-4l2-6h12l2 6v4zM4 12h16M7 16v3M17 16v3',salud:'M12 20s-8-5-8-11a4.500 4.500 0 0 1 8-2.500A4.500 4.500 0 0 1 20 9c0 6-8 11-8 11z',ocio:'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM10 8.500v7l6-3.500z',compras:'M5 8h14l-1 12H6zM9 8V7a3 3 0 0 1 6 0v1',otros:'M6 12h.01M12 12h.01M18 12h.01',Sueldo:'M4 8h16v11H4zM9 8V5h6v3M4 13h16',Propinas:'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM12 8v8M9.500 10h5M9.500 14h5',Ventas:'M4 4h8l8 8-8 8-8-8zM8.500 8.500h.01'};IC.Otros=IC.otros;
+const icono=(id,n)=>'<span class="ic">'+(Object.hasOwn(IC,id)?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+IC[id]+'"/></svg>':esc([...n][0]?.toUpperCase()))+'</span>';
 const INGS=['Sueldo','Propinas','Ventas','Otros'];
 const cola={};
 const cats=()=>cfg.cats||CATS,vivas=()=>cats().filter(c=>!c.x),nc=id=>(cats().find(c=>c.id===id)||{n:'Sin categoría'}).n;
@@ -234,7 +257,7 @@ function tablero(G,tot,n,h,act,porPagar,pres){
 function opc(e,H){if(e._h===H)return;const v=e.value;e.innerHTML=e._h=H;e.value=v;if(e.selectedIndex<0)e.selectedIndex=0}
 const oc=()=>vivas().map(c=>`<option value="${esc(c.id)}">${esc(c.n)}</option>`).join('');
 const om=()=>MEDIOS.map(m=>`<option>${m}</option>`).join('');
-function opciones(){const B=(modo==='ingreso'?INGS.map(n=>({id:n,n})):vivas()).map(c=>`<button type="button" data-c="${esc(c.id)}">${esc(c.n)}</button>`).join('');if($('cb')._h!==B)$('cb').innerHTML=$('cb')._h=B;sugerir();opc($('a-medio'),om());resumen();opc($('fc'),'<option value="">Todas</option>'+cats().map(c=>`<option value="${esc(c.id)}">${esc(c.n)}</option>`).join(''));opc($('fm'),'<option value="">Todos</option>'+om())}
+function opciones(){const B=(modo==='ingreso'?INGS.map(n=>({id:n,n})):vivas()).map(c=>`<button type="button" data-c="${esc(c.id)}">${icono(c.id,c.n)}<span>${esc(c.n)}</span></button>`).join('');if($('cb')._h!==B)$('cb').innerHTML=$('cb')._h=B;sugerir();opc($('a-medio'),om());resumen();opc($('fc'),'<option value="">Todas</option>'+cats().map(c=>`<option value="${esc(c.id)}">${esc(c.n)}</option>`).join(''));opc($('fm'),'<option value="">Todos</option>'+om())}
 const llano=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function lista(){
   const q=llano($('q').value),c=$('fc').value,m=$('fm').value;
@@ -316,7 +339,7 @@ function anotar(g,k='gastos'){const nom=k==='gastos'?nc(g.cat):'ingreso de '+g.t
   $('a-monto').value=$('a-nota').value='';fTocada=false;$('a-fecha').value=hoy();$('mas').open=false;$('a-err').textContent='';resumen();sugerir();guardarHot();
   if(g.md)try{localStorage.setItem('medio',g.md)}catch{}
   avisar(S(g.c,1)+(k==='gastos'?' en ':', ')+nom+(f===hoy()?'':', el '+ +f.slice(8)+' de '+nmes(f)),()=>escribir(k,id,null))}
-$('cb').onclick=e=>{const cat=e.target.dataset.c;if(!cat)return;const c=monto($('a-monto').value);if(!(c>0)){$('a-err').textContent='Primero pon el monto.';return $('a-monto').focus()}const t=$('a-nota').value.trim();if(modo==='ingreso')anotar({c,tipo:cat,t},'ingresos');else anotar({c,cat,t})};
+$('cb').onclick=e=>{const cat=e.target.closest('[data-c]')?.dataset.c;if(!cat)return;const c=monto($('a-monto').value);if(!(c>0)){$('a-err').textContent='Primero pon el monto.';return $('a-monto').focus()}const t=$('a-nota').value.trim();if(modo==='ingreso')anotar({c,tipo:cat,t},'ingresos');else anotar({c,cat,t})};
 $('fa').addEventListener('submit',e=>{e.preventDefault();const c=monto($('a-monto').value),a=sugerir();if(c>0&&a)anotar({c,cat:a,t:$('a-nota').value.trim()});else if(c>0){$('a-err').textContent=modo==='ingreso'?'Ahora toca de dónde viene.':'Ahora toca en qué fue.';$('cb').firstElementChild.focus()}else $('a-err').textContent='Primero pon el monto.'});
 function resumen(){const f=$('a-fecha').value;$('mres').innerHTML='<span></span><u>'+(modo==='ingreso'?'Cambiar fecha':'Cambiar medio o fecha')+'</u>';$('mres').firstChild.textContent=(modo==='ingreso'?'Fecha: ':$('a-medio').value+', ')+(!fTocada||f===hoy()?'hoy':+f.slice(8)+' de '+nmes(f))+'.'}
 $('a-fecha').addEventListener('input',()=>{fTocada=!!$('a-fecha').value;resumen()});$('a-medio').addEventListener('change',resumen);
