@@ -51,7 +51,7 @@ addEventListener('DOMContentLoaded',()=>{
     finally{b?.close?.();$('fo').disabled=false}}
   const cerrar=()=>{turno++;flujo?.getTracks().forEach(t=>t.stop());flujo=null;$('cv').srcObject=null;if($('cam').open)$('cam').close()};
   async function abrir(){const t=++turno,v=$('cv');let s;
-    if(!navigator.mediaDevices?.getUserMedia)return $('fc').click();
+    if(!navigator.mediaDevices?.getUserMedia){di('Este navegador no deja abrir la cámara aquí. Abre el link en Chrome o Safari.');return $('fc').click()}
     $('cd').textContent='Abriendo la cámara…';$('cto').disabled=true;$('clz').hidden=true;$('cam').showModal();
     try{s=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:2560},height:{ideal:1440}}})}
     catch(e){if(t!==turno)return;cerrar();return di(e?.name==='NotAllowedError'?'Falta el permiso de la cámara. Actívalo en los ajustes de tu navegador para esta página.':'No pude abrir la cámara. Escribe tú el monto.')}

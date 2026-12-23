@@ -16,7 +16,9 @@ const cosas={db:{doc,collection:p=>col(p)},user:{id:async()=>'yo'},downloads:{sa
 window.claude={use:async n=>cosas[n]||null};
 addEventListener('storage',e=>{if(e.key===LL){try{D=JSON.parse(e.newValue)||{}}catch{D={}}avisa()}});
 navigator.storage?.persist?.().catch(()=>{});
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker'in navigator){const S=navigator.serviceWorker,habia=S.controller;S.register('sw.js').catch(()=>{});
+  // Si llega una versión nueva y no estás escribiendo nada, la muestra de una vez
+  S.addEventListener('controllerchange',()=>{if(habia&&!document.getElementById('a-monto')?.value&&!document.querySelector('dialog[open]'))location.reload()})}
 addEventListener('DOMContentLoaded',()=>{
   const $=i=>document.getElementById(i),di=t=>$('cres').textContent=t;let listo=null;
   $('cg').onclick=()=>bajar({filename:'mis-gastos-copia.json',data:JSON.stringify({app:LL,datos:D})}).catch(()=>di('No se pudo guardar la copia.'));
