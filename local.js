@@ -29,10 +29,13 @@ if('serviceWorker'in navigator){const S=navigator.serviceWorker,habia=S.controll
   // Si llega una versión nueva y no estás escribiendo nada, la muestra de una vez
   S.addEventListener('controllerchange',()=>{if(habia&&!document.getElementById('a-monto')?.value&&!document.querySelector('dialog[open]'))location.reload()})}
 addEventListener('DOMContentLoaded',()=>{
-  const $=i=>document.getElementById(i),di=t=>$('cres').textContent=t;let listo=null;
+  const $=i=>document.getElementById(i),di=t=>$('cres').textContent=t;let listo=null,rotulo=$('cs').textContent;
+  // Archivo que solo suma gastos: no toca lo que ya hay y se salta los que ya están (misma fecha y monto)
+  const sumar=gs=>{const ya=new Set(Object.keys(D).filter(k=>k.includes('/gastos/')).map(k=>D[k].f+'|'+D[k].c)),n={};let rep=0;for(const [id,g] of Object.entries(gs)){if(!/^[\w-]{1,60}$/.test(id)||!Number.isInteger(g.c)||g.c<=0||!/^\d{4}-\d\d-\d\d$/.test(g.f))throw 0;const k='data/users/yo/listas/gastos/'+id;if(D[k]||ya.has(g.f+'|'+g.c))rep++;else n[k]={c:g.c,cat:String(g.cat),t:String(g.t||'').slice(0,80),md:String(g.md||''),f:g.f,ts:+g.ts||Date.now()}}return{n,rep}};
   pinta=(m='')=>{const u=ultima(),d=u&&diasDe(u.t);$('cul').textContent=!u?'Todavía ninguna':d===0?'Hoy':d===1?'Ayer':'Hace '+d+' días';$('cng').textContent=ngas();if(m)di(m)};pinta();oyen.add(()=>pinta());
   $('cg').onclick=async()=>{if(await window.copia.hacer())di('Copia hecha. Guárdala fuera de este celular: en Drive, en tu correo o en tu chat de WhatsApp.')};
   $('cr').onclick=()=>$('cf').click();
-  $('cf').onchange=async()=>{const f=$('cf').files[0];$('cf').value='';if(!f)return;try{const j=JSON.parse(await f.text());if(j.app!==LL||!j.datos||typeof j.datos!=='object')throw 0;listo=j.datos;di('La copia tiene '+Object.keys(listo).filter(k=>k.includes('/gastos/')).length+' gastos. Reemplazará lo que hay en este celular.');$('cs').hidden=false}catch{listo=null;$('cs').hidden=true;di('Ese archivo no es una copia de Mis gastos.')}};
-  $('cs').onclick=()=>{try{guarda(listo);di('Copia restaurada.')}catch{di('No se pudo restaurar.')}$('cs').hidden=true}});
+  $('cf').onchange=async()=>{const f=$('cf').files[0];$('cf').value='';if(!f)return;try{const j=JSON.parse(await f.text());$('cs').textContent=rotulo;if(j.app==='mis-gastos-sumar'){const {n,rep}=sumar(j.gastos),c=Object.keys(n).length,s=(Object.values(n).reduce((a,g)=>a+g.c,0)/100).toFixed(2);listo=c?()=>({...D,...sumar(j.gastos).n}):null;$('cs').hidden=!c;$('cs').textContent='Sumar gastos';di(c?'Hay '+c+' gastos nuevos por S/ '+s+(rep?' ('+rep+' ya los tenías)':'')+'. Se suman sin borrar nada.':'Ya tienes todos estos gastos.');return}
+    if(j.app!==LL||!j.datos||typeof j.datos!=='object')throw 0;listo=j.datos;di('La copia tiene '+Object.keys(listo).filter(k=>k.includes('/gastos/')).length+' gastos. Reemplazará lo que hay en este celular.');$('cs').hidden=false}catch{listo=null;$('cs').hidden=true;di('Ese archivo no es una copia de Mis gastos.')}};
+  $('cs').onclick=()=>{try{const suma=typeof listo==='function';guarda(suma?listo():listo);di(suma?'Listo, gastos sumados.':'Copia restaurada.')}catch{di('No se pudo restaurar.')}$('cs').hidden=true}});
 }
