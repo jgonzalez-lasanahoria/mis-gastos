@@ -309,7 +309,7 @@ function pintar(){
   const Hy=D.gastos.filter(g=>g.f===h).sort((a,b)=>(b.ts||0)-(a.ts||0));
   $('hoyl').innerHTML=Hy.length?'<div class="h"><h2>Hoy</h2><b>'+S(suma(Hy),1)+'</b></div>'+Hy.map(g=>fila(g,g.id===nuevo)).join(''):'';
   const Ih=D.ingresos.filter(x=>x.ts&&iso(new Date(x.ts))===h);if(Ih.length)$('hoyl').innerHTML+='<div class="h" style="margin-top:24px"><h2>Ingresos anotados hoy</h2></div>'+Ih.map(x=>filaI(x,x.id===nuevo)).join('');nuevo='';
-  opciones();lista();if(esAct)racha(h,act);semana();soli();temas();if(pidio)resumenMes();
+  opciones();lista();if(esAct)racha(h,act);semana();soli();temas();if(pidio)resumenMes();if(rapido)hacerRapido();
 }
 
 function dona(C,tot){const X=C.filter(c=>c.c);if(!X.length)return'';const L=2*Math.PI*40;let a=0;return '<div class="don"><svg viewBox="0 0 110 110" role="img" aria-label="Gasto del mes por categoría"><g fill="none" stroke-width="14" transform="rotate(-90 55 55)">'+X.map(c=>{const f=c.c/tot*L,s=`<circle cx="55" cy="55" r="40" stroke="${colr(c.id)}" stroke-dasharray="${Math.max(.6,f-(X.length>1?1.6:0))} ${L}" stroke-dashoffset="${-a}"><title>${esc(c.n)}: ${S(c.c)}, ${Math.round(c.c/tot*100)}%</title></circle>`;a+=f;return s}).join('')+`</g><text x="55" y="50" text-anchor="middle" font-size="8">${nmes(mes)}</text><text x="55" y="64" text-anchor="middle" font-size="13" font-weight="800">${S(tot)}</text></svg></div>`}
@@ -459,9 +459,12 @@ $('iax').onclick=()=>$('di').close();
 $('ias').onclick=()=>navigator.share({text:$('iat').value}).catch(e=>{if(e.name!=='AbortError')$('iae').textContent='No se pudo enviar. Toca Copiar y pégalo en Claude.'});
 $('iac').onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText($('iat').value);ok=true}catch{$('iat').select();try{ok=document.execCommand('copy')}catch{}}$('iae').textContent=ok?'Copiado. Abre Claude y pégalo.':'No se pudo copiar. Mantén presionado el texto y elige Copiar.'};
 
-let pidio=false;
+let pidio=false,rapido='';
+function hacerRapido(){if(!rapido||estado!=='listo'||!cfgOk||document.readyState!=='complete')return;const b=$(rapido==='hablar'?'vo':'fo');rapido='';document.querySelectorAll('dialog[open]').forEach(d=>d.close());if(modo!=='gasto')poner('gasto');b?.click()}
+addEventListener('load',()=>setTimeout(hacerRapido));
 function resumenMes(){if(!pidio||estado!=='listo'||!cfgOk)return;pidio=false;const a=mover(hoy().slice(0,7),-1),m=del(a).length?a:hoy().slice(0,7);if(!del(m).length)return avisar('Todavía no hay gastos para hacer tu resumen.');if(m===a)luego('mes',a);if(!document.querySelector('dialog[open]'))verMes(m);soli()}
-const veResumen=()=>{if(location.hash==='#resumen'){pidio=true;history.replaceState(null,'','#anotar');resumenMes()}};
+const veResumen=()=>{const m=location.hash.match(/^#(hablar|camara)$/);if(m){rapido=m[1];history.replaceState(null,'','#anotar');setTimeout(hacerRapido)}
+  if(location.hash==='#resumen'){pidio=true;history.replaceState(null,'','#anotar');resumenMes()}};
 // Anotar hablando
 const UNI='cero un dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciseis diecisiete dieciocho diecinueve veinte veintiuno veintidos veintitres veinticuatro veinticinco veintiseis veintisiete veintiocho veintinueve'.split(' '),DEC='treinta cuarenta cincuenta sesenta setenta ochenta noventa'.split(' '),CEN='cien doscientos trescientos cuatrocientos quinientos seiscientos setecientos ochocientos novecientos'.split(' ');
 const PAL={comida:'almuerzo almorce cena cene desayuno desayune menu comida comer restaurante cafe cafeteria pizza hamburguesa pollo ceviche chifa sushi sanguche sandwich helado postre bar cerveza trago lonche antojo chicle chocolate snack galleta gaseosa rappi delivery pedidosya kfc bembos starbucks mcdonalds',super:'supermercado mercado super metro wong plaza vea tottus vivanda makro bodega tambo oxxo mass verdura fruta leche pan huevo arroz abarrotes',casa:'alquiler luz agua gas internet telefono celular recarga mantenimiento limpieza detergente mueble casa plomero electricista claro movistar entel bitel',transporte:'taxi uber cabify didi indrive bus micro combi metropolitano tren pasaje gasolina grifo combustible peaje estacionamiento cochera moto colectivo corredor',salud:'farmacia medicina pastilla doctor medico dentista clinica hospital consulta inkafarma mifarma vitamina analisis gimnasio gym terapia',ocio:'cine netflix spotify disney hbo max juego concierto fiesta discoteca entrada teatro suscripcion youtube playstation streaming',compras:'ropa zapatilla zapato polo pantalon camisa casaca regalo saga falabella ripley amazon audifono libro perfume maquillaje jean vestido shein temu'};

@@ -1,1 +1,79 @@
-{"name":"Mis gastos","short_name":"Mis gastos","lang":"es-PE","start_url":"./","scope":"./","display":"standalone","background_color":"#fffbf1","theme_color":"#fffbf1","icons":[{"src":"icono-192.png","sizes":"192x192","type":"image/png"},{"src":"icono-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"icono-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
+{
+ "name": "Mis gastos",
+ "short_name": "Mis gastos",
+ "lang": "es-PE",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#fffbf1",
+ "theme_color": "#fffbf1",
+ "icons": [
+  {
+   "src": "icono-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icono-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icono-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Hablar",
+   "short_name": "Hablar",
+   "url": "./#hablar",
+   "icons": [
+    {
+     "src": "boton-hablar.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Escanear boleta",
+   "short_name": "Escanear boleta",
+   "url": "./#camara",
+   "icons": [
+    {
+     "src": "boton-camara.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Anotar",
+   "short_name": "Anotar",
+   "url": "./#anotar",
+   "icons": [
+    {
+     "src": "boton-anotar.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Mi resumen",
+   "short_name": "Mi resumen",
+   "url": "./#resumen",
+   "icons": [
+    {
+     "src": "boton-resumen.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
+ ]
+}
