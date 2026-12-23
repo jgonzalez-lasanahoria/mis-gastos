@@ -1,0 +1,4 @@
+Lectores usados para leer boletas, sin cambios:
+- jsQR 1.4.0 (Apache-2.0) https://github.com/cozmo/jsQR
+- Tesseract.js 7.0.0 y tesseract.js-core 7.0.0 (Apache-2.0) https://github.com/naptha/tesseract.js
+- @tesseract.js-data/spa 1.0.0 (MIT)

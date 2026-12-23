@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#fffbf1">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icono-192.png"><link rel="apple-touch-icon" href="icono-192.png">
-<script src="local.js"></script>
+<script src="local.js"></script><script src="foto.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#f3f3ef);--soft:light-dark(#5c5c57,#adada6);--plane:light-dark(#ecece8,#282826);--track:light-dark(#d8d8d4,#40403d);--line:light-dark(#d8d8d4,#40403d);--red:light-dark(#b3261e,#ff8a7d);--y:#ffe600;--yi:#111;--ok:light-dark(#0b6e2e,#6fdc8c)}
@@ -155,6 +155,7 @@ body:not(.panel) .hero .in>div:has(>#lab){display:flex;align-items:center;justif
 .glo:has(button){padding:5px 10px}}
 :root[data-tono=crema]{color-scheme:light;--bg:#fffbf1;--ink:#1d2414;--soft:#5c5f4c;--plane:#ece4cf;--track:#ddd4bb;--line:#ddd4bb;--card:#f6efdd}
 [data-tono=crema] .sb i.mx{background:#5f8a00}
+.mt{position:relative}#fo{flex:none;width:46px;min-height:38px;height:38px;padding:0;border-radius:19px;background:var(--y);color:var(--yi);display:grid;place-items:center;margin-right:-14px}#fo svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;pointer-events:none}#fo:disabled{opacity:.5}#fs{order:1;font-size:14px;font-weight:600;line-height:1.3}#fs:not(:empty){padding:5px 4px 0}.mt input{min-width:0;flex:1}@media(max-width:620px){body:has(#fs:not(:empty)) #soli{display:none}}body:has(.modo [data-m=ingreso][aria-pressed=true]) :is(#fo,#fs){display:none}
 </style></head><body>
 <header><div class="in"><h1 class="pn" id="tit">Mis gastos</h1><div class="modo an" role="group" aria-label="Qué vas a anotar"><button type="button" data-m="gasto">Gasto</button><button type="button" data-m="ingreso">Ingreso</button></div>
 </div></header>
